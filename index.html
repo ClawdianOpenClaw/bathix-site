@@ -160,15 +160,25 @@ h2{font-family:var(--head);font-weight:600;font-size:clamp(34px,6vw,62px);line-h
 .info h3{font-family:var(--head);font-size:clamp(19px,2.6vw,26px);line-height:1.15;margin-bottom:6px}
 .info .where{color:#e9dccd;font-size:15px}
 .info .meta{color:var(--mute);font-size:13.5px;margin-top:4px}
-.info .meta a{color:var(--amber);text-underline-offset:3px}
+.mi+.mi::before{content:" \00b7 "}
+.tk{display:inline-block;margin-left:8px;color:var(--amber);text-underline-offset:3px;font-weight:500}
 .pill{display:inline-block;margin-top:8px;margin-right:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #f2a65a55;color:var(--amber);padding:3px 10px;border-radius:999px}
 .thumb{width:64px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:0;background:#000;cursor:zoom-in}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .empty{color:var(--mute);padding:24px 4px}
 @media(max-width:620px){
-  .show{grid-template-columns:60px 1fr;row-gap:12px}
-  .date .d{font-size:30px}
-  .thumb{grid-column:2;width:56px;height:74px}
+  .show{grid-template-columns:1fr 92px;grid-template-areas:"date date" "info thumb";gap:12px 16px;align-items:start;padding:14px 16px 16px}
+  .date{grid-area:date;display:flex;align-items:baseline;gap:10px;text-align:left;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .date .d{font-size:26px;line-height:1}
+  .date .m{margin:0;font-size:12px;letter-spacing:.16em}
+  .date .w{margin:0 0 0 auto;font-size:11px;padding:3px 10px;border:1px solid var(--line);border-radius:999px}
+  .info{grid-area:info;min-width:0}
+  .info h3{font-size:21px;margin-bottom:8px}
+  .info .where{font-size:14.5px;line-height:1.4}
+  .info .meta{display:grid;gap:2px;margin-top:8px;font-size:13px;line-height:1.45}
+  .mi+.mi::before{content:none}
+  .tk{margin:8px 0 0;justify-self:start;padding:8px 16px;border:1px solid #f2a65a88;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+  .thumb{grid-area:thumb;width:92px;height:128px;border-radius:12px}
 }
 </style>
 <div class="shows">
@@ -380,8 +390,8 @@ var PROMOTERS = ["Underground Factory","Tempo Tales","Party Lab","R&A Events","F
   function idx(f){for(var i=0;i<gallery.length;i++)if(gallery[i].src==="assets/"+f)return i;return 0;}
   function row(s){
     var d=parse(s.date),where=[s.venue,s.town].filter(Boolean).join(", ");
-    var meta=[s.promoter&&("Presented by "+esc(s.promoter)),s.time&&esc(s.time),s.note&&esc(s.note)].filter(Boolean).join(" \u00b7 ");
-    var tick=s.tickets?' \u00b7 <a href="'+esc(s.tickets)+'" target="_blank" rel="noopener">Tickets</a>':"";
+    var meta=[s.promoter&&("Presented by "+esc(s.promoter)),s.time&&esc(s.time),s.note&&esc(s.note)].filter(Boolean).map(function(x){return '<span class="mi">'+x+'</span>'}).join("");
+    var tick=s.tickets?'<a class="tk" href="'+esc(s.tickets)+'" target="_blank" rel="noopener">Tickets &#8599;</a>':"";
     return '<article class="show"><div class="date"><div class="d">'+d.getDate()+'</div><div class="m">'+MONTHS[d.getMonth()]+' '+d.getFullYear()+'</div><div class="w">'+DAYS[d.getDay()]+'</div></div>'+
       '<div class="info"><h3>'+esc(s.name)+'</h3><div class="where">'+esc(where)+'</div><div class="meta">'+meta+tick+'</div>'+(s.pill?'<span class="pill">'+esc(s.pill)+'</span>':'')+'</div>'+
       '<button class="thumb" data-i="'+idx(s.flyers[0])+'" aria-label="View flyer for '+esc(s.name)+'"><img src="assets/'+esc(s.flyers[0])+'" alt="" loading="lazy"></button></article>';
