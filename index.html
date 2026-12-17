@@ -67,6 +67,9 @@ a{color:inherit}
 .btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px #e0653d55}
 .btn.g{border:1px solid #f3ece455;color:var(--text);background:#0b090755}
 .btn.g:hover{border-color:var(--amber)}
+.listen{display:inline-flex;align-items:center;gap:10px;align-self:center;padding:10px 8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--amber);border-bottom:1px solid transparent;transition:border-color .2s}
+.listen span{font-size:11px}
+.listen:hover{border-bottom-color:var(--amber)}
 .next{margin-top:36px;font-size:14px;color:#e9dccd;letter-spacing:.04em;min-height:24px}
 .next b{color:var(--amber);font-weight:600}
 .portrait{position:relative;justify-self:center;width:min(100%,500px);aspect-ratio:900/1400;max-height:84vh}
@@ -80,6 +83,15 @@ a{color:inherit}
   .hero .logo{margin-inline:auto;width:min(80vw,420px)}
   .chips,.cta{justify-content:center}
   .hero{min-height:auto}
+}
+@media(max-width:640px){
+  .chips{display:none}
+  .hero .tag{font-size:13px;letter-spacing:.26em;margin-bottom:28px}
+  .cta{flex-direction:column;align-items:stretch;gap:12px;max-width:320px;margin-inline:auto}
+  .cta .btn{text-align:center;padding:16px 24px}
+  .cta .btn.p{box-shadow:0 8px 26px #e0653d44}
+  .cta .listen{justify-content:center;margin-top:2px}
+  .next{margin-top:26px}
 }
 </style>
 <main id="top">
@@ -413,7 +425,7 @@ var PROMOTERS = ["Underground Factory","Tempo Tales","Party Lab","R&A Events","F
   var SOC=[["soundcloud","SoundCloud"],["youtube","YouTube"],["tiktok","TikTok"],["instagram","Instagram"],["facebook","Facebook"]];
   var soc=SOC.filter(function(x){return CONTACT[x[0]]}).map(function(x){return '<a class="btn g" href="'+esc(CONTACT[x[0]])+'" target="_blank" rel="noopener">'+x[1]+'</a>'});
   document.getElementById("social").innerHTML=soc.join("");
-  if(CONTACT.soundcloud){var cta=document.querySelector(".hero .cta");cta.insertAdjacentHTML("beforeend",'<a class="btn g" href="'+esc(CONTACT.soundcloud)+'" target="_blank" rel="noopener">Listen</a>');}
+  if(CONTACT.soundcloud){var cta=document.querySelector(".hero .cta");cta.insertAdjacentHTML("beforeend",'<a class="listen" href="'+esc(CONTACT.soundcloud)+'" target="_blank" rel="noopener"><span aria-hidden="true">&#9654;</span> Listen on SoundCloud</a>');}
 
   document.getElementById("yr").textContent=new Date().getFullYear();
 })();
